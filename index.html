@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day & Night Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    h1 {
+      font-size: 32px;
+      transition: font-size 0.3s ease;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 200px;
+      display: none;
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="pageTitle">Welcome to My Page</h1>
+ 
+  <img id="dayNightImage" src="" alt="Day or Night">
+
+  <div class="controls">
+    <button onclick="showImage()">Show Image</button>
+    <button onclick="hideImage()">Hide Image</button>
+    <button onclick="increaseFont()">Increase Title Font</button>
+    <button onclick="decreaseFont()">Decrease Title Font</button>
+  </div>
+
+  <script>
+    const image = document.getElementById("dayNightImage");
+    const title = document.getElementById("pageTitle");
+
+    // On page load, check the current hour
+    window.onload = function() {
+      const hour = new Date().getHours();
+      if (hour <= 17) {
+        image.src = "assets/sun.png";
+        image.alt = "Sun Image";
+      } else {
+        image.src = "assets/moon.png";
+        image.alt = "Moon Image";
+      }
+      image.style.display = "block"; // Show image by default
+    };
+
+    // Show image
+    function showImage() {
+      image.style.display = "block";
+    }
+
+    // Hide image
+    function hideImage() {
+      image.style.display = "none";
+    }
+
+    // Increase font size
+    function increaseFont() {
+      let style = window.getComputedStyle(title, null).getPropertyValue('font-size');
+      let currentSize = parseFloat(style);
+      title.style.fontSize = (currentSize + 2) + "px";
+    }
+
+    // Decrease font size
+    function decreaseFont() {
+      let style = window.getComputedStyle(title, null).getPropertyValue('font-size');
+      let currentSize = parseFloat(style);
+      title.style.fontSize = (currentSize - 2) + "px";
+    }
+  </script>
+</body>
+</html>
